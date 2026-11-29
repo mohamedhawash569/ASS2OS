@@ -1,0 +1,50 @@
+# Assignment 2 – Basic Forks and C Style Development
+Course: CSE233 – Operating Systems
+
+## Exercise 1: Using fork() in C
+
+The fork() system call creates a new process. The newly created process is called the child process, while the original process is called the parent process.
+
+In the program, fork() returns zero in the child process and a positive value in the parent process. The getpid() function is used to display the process ID of the current process. If fork() fails, it returns a negative value.
+
+The program demonstrates how a single program can continue executing in two processes.
+
+## Exercise 2: Starting Processes in the Background
+
+The sleep 300 & command starts the sleep process in the background. The ampersand (&) allows the terminal to continue accepting commands without waiting for the process to finish.
+
+The jobs command lists the background jobs associated with the current shell.
+
+## Exercise 3: Stopping Processes
+
+The ps aux | grep sleep command searches for sleep processes.
+
+The kill PID command sends a termination signal to the process identified by the PID. This allows the process to stop.
+
+The process can be checked again using ps aux | grep sleep.
+
+## Exercise 4: Pausing and Resuming a Process
+
+The kill -STOP PID command pauses a process. The process stops executing temporarily.
+
+The kill -CONT PID command resumes a previously paused process.
+
+The kill PID command can be used to terminate the process after completing the experiment.
+
+## Exercise 5: Role of the Linker
+
+The linker combines object files and libraries to produce an executable program. It resolves references between different source files.
+
+In this example, file1.c contains the hello() function, while file2.c contains main() and calls hello(). GCC links the two files together to create output_program.
+
+When one file is modified and the program is recompiled, the executable contains the updated code.
+
+## Exercise 6: Role of the Loader
+
+The loader loads an executable program into memory and prepares it to run. It also handles loading or mapping the shared libraries required by the program.
+
+The ldd command displays the dynamic shared-library dependencies of an executable. The libraries listed are required by the program on the system.
+
+## Conclusion
+
+This assignment demonstrates process creation using fork(), background process management using Linux commands, the role of the linker in combining multiple C source files, and the role of the loader in preparing programs for execution.
